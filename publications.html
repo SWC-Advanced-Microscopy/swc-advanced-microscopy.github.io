@@ -108,7 +108,7 @@ async function initPublications() {
   }
 
   const sections = [
-    { title: 'AMF "First Author" Publications', intro: 'AMF staff contributed in a "co-first author" capacity in these papers.', match: p => p.amf_authorship === 'first' },
+    { title: 'AMF Co-Author Publications', intro: 'AMF staff contributed in a co-first or co-last author capacity in these papers.', match: p => p.amf_authorship === 'first' },
     { title: 'AMF "Middle Author" Publications', intro: 'AMF staff contributed in a "middle author" capacity in these papers.', match: p => p.amf_authorship === 'middle' },
     { title: 'Publications From SWC Groups Using Our Platforms', intro: '', match: p => p.amf_authorship === 'none' && p.affiliation === 'swc' },
     { title: 'Publications From External Groups Using Our Tools or Platforms', intro: '', match: p => p.amf_authorship === 'none' && p.affiliation === 'external' }
@@ -128,7 +128,7 @@ async function initPublications() {
     if (!pubs.length) return '';
     const items = pubs.map(p => `
       <li>
-        <a href="${p.url}">${p.title}</a>; ${p.journal} ${p.year}
+        ${p.url ? `<a href="${p.url}">${p.title}</a>` : p.title}; ${p.journal} ${p.year}
         ${metaLine(p) ? `<span class="pub-meta">${metaLine(p)}</span>` : ''}
       </li>`).join('');
     return `<h2>${section.title}</h2>${section.intro ? `<p>${section.intro}</p>` : ''}<ul class="pub-list">${items}</ul>`;

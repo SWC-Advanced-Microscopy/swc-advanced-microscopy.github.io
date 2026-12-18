@@ -88,7 +88,8 @@ async function initPublicationLists() {
       // the latter get an "et al.".
       const author = p.first_author.includes(' ') ? p.first_author : `${p.first_author}, et al.`;
       const meta = pubMetaText(p, metaFields, roster);
-      return `<li><a href="${p.url}">${author} ${p.journal}, ${p.year}</a>` +
+      const citation = `${author} ${p.journal}, ${p.year}`;
+      return '<li>' + (p.url ? `<a href="${p.url}">${citation}</a>` : citation) +
              (meta ? `<span class="pub-compact__loc">${meta}</span>` : '') + `</li>`;
     }).join('');
   });
